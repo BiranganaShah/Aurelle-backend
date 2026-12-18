@@ -100,8 +100,8 @@ Request  ->  routes  ->  middleware  ->  controller  ->  service  ->  model (Mon
 
 ```bash
 # 1. Clone the repository
-git clone <your-repository-url>
-cd <repository-folder>
+git clone https://github.com/BiranganaShah/Aurelle-backend.git
+cd Aurelle-backend
 
 # 2. Install the packages
 yarn install
