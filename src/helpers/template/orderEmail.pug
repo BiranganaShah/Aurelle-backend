@@ -1,0 +1,102 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= heading
+    style.
+      body { margin:0; padding:0; background:#F5EFE8; font-family:Helvetica,Arial,sans-serif; color:#171515; }
+      .wrap { padding:32px 12px; }
+      .card { max-width:540px; margin:0 auto; background:#FFFCF9; border:1px solid #E5D9CE; }
+      .brand { padding:22px 32px; border-bottom:1px solid #E8DED5; text-align:center; font-family:Georgia,'Times New Roman',serif; font-size:20px; letter-spacing:6px; color:#171515; }
+      .body { padding:32px; }
+      .eyebrow { margin:0 0 8px; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#A8757B; }
+      h1 { margin:0 0 18px; font-family:Georgia,'Times New Roman',serif; font-weight:normal; font-size:26px; line-height:1.3; color:#171515; }
+      p { margin:0 0 14px; font-size:14px; line-height:1.7; color:#4a4540; }
+      .box { margin:22px 0; padding:16px 18px; background:#F1E4DA; border:1px solid #DDCCC0; }
+      .box p { margin:0 0 4px; font-size:13px; }
+      table.items { width:100%; border-collapse:collapse; margin:8px 0 0; }
+      table.items td { padding:12px 0; border-bottom:1px solid #EEE7E0; font-size:13px; vertical-align:top; }
+      .muted { color:#8a8179; font-size:12px; }
+      .right { text-align:right; white-space:nowrap; }
+      table.totals { width:100%; margin-top:14px; border-collapse:collapse; }
+      table.totals td { padding:4px 0; font-size:13px; color:#4a4540; }
+      table.totals tr.discount td { color:#3f7d4e; }
+      table.totals tr.grand td { padding-top:10px; border-top:1px solid #DDCCC0; font-size:15px; font-weight:bold; color:#171515; }
+      .btn-wrap { text-align:center; margin:28px 0 6px; }
+      .btn { display:inline-block; background:#171515; color:#ffffff !important; text-decoration:none; font-size:11px; letter-spacing:3px; text-transform:uppercase; padding:14px 30px; }
+      .small-link { margin:18px 0 0; text-align:center; font-size:12px; }
+      .small-link a { color:#8a8179; text-decoration:underline; }
+      .footer { padding:22px 32px; border-top:1px solid #E8DED5; text-align:center; font-size:11px; color:#9a9088; }
+  body
+    .wrap
+      .card
+        .brand AURELLE
+        .body
+          if eyebrow
+            p.eyebrow= eyebrow
+          h1= heading
+          p Hi #{name},
+          each line in paragraphs
+            p= line
+
+          if order
+            .box
+              p
+                strong Order 
+                | #{order.shortId}
+              p.muted Placed on #{order.date}
+              if tracking
+                p
+                  | Courier: #{tracking.courier || "-"}
+                p
+                  | Tracking number: #{tracking.number || "-"}
+              if order.estimatedDelivery
+                p Estimated delivery: #{order.estimatedDelivery}
+
+            table.items
+              each item in order.items
+                tr
+                  td
+                    | #{item.name}
+                    br
+                    span.muted #{item.variant}Qty #{item.quantity}
+                  td.right #{item.lineTotal}
+
+            table.totals
+              tr
+                td Subtotal
+                td.right #{order.subtotal}
+              if order.discount
+                tr.discount
+                  td
+                    | Coupon
+                    if order.couponCode
+                      |  (#{order.couponCode})
+                  td.right -#{order.discount}
+              tr
+                td Shipping
+                td.right #{order.shipping}
+              tr.grand
+                td Total
+                td.right #{order.total}
+
+            .box
+              p
+                strong Shipping to
+              p #{order.address.name}
+              p #{order.address.line}
+              p #{order.address.cityLine}
+              p #{order.address.country}
+
+          if ctaUrl
+            .btn-wrap
+              a.btn(href=ctaUrl)= ctaLabel || "View my orders"
+
+          if secondaryUrl
+            p.small-link
+              a(href=secondaryUrl)= secondaryLabel || secondaryUrl
+
+        .footer
+          p © #{currentYear} AURELLE. All rights reserved.
+          p= footerNote || "You received this email because of an order or request on AURELLE."

@@ -1,0 +1,16 @@
+# packages
+node_modules/
+
+.env
+.env.*
+!.env.example
+
+# uploaded files and logs
+public/uploads/
+*.log
+
+# computer files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
