@@ -6,8 +6,14 @@ const cors = require('cors');
 const path = require('path')
 
 const app = express()
-app.use(cors());
-const connectDB = require("./config/datbase")
+// only the website may call the API from a browser.
+// Several addresses can be written in CORS_ORIGINS, separated by commas. If it is empty, FRONTEND_URL is used.
+const allowedOrigins = (process.env.CORS_ORIGINS || environments.frontendUrl)
+    .split(",")
+    .map((url) => url.trim().replace(/\/$/, ""))
+    .filter(Boolean);
+app.use(cors({ origin: allowedOrigins }));
+const connectDB = require("./config/database")
 connectDB()
 
 
@@ -44,3 +50,4 @@ app.listen(environments.port, (err) => {
         console.log(`server is running on port ${environments.port}`)
     }
 })
+
