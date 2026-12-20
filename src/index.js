@@ -15,7 +15,7 @@ const allowedOrigins = (process.env.CORS_ORIGINS || environments.frontendUrl)
     .map((url) => url.trim().replace(/\/$/, ""))
     .filter(Boolean);
 app.use(cors({ origin: allowedOrigins }));
-const connectDB = require("./config/datbase")
+const connectDB = require("./config/database")
 connectDB()
 
 
