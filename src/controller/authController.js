@@ -9,20 +9,7 @@ class AuthController {
             loginSchema.parse(payload)
             const data = await authService.login(payload)
             const cookies = new Cookies(req, res);
-            // cookies.set('accessToken', data.accessToken, {
-            //     httpOnly: true,
-            //     secure: process.env.NODE_ENV === 'production',
-            //     sameSite: 'lax',
-            //     maxAge: 24 * 60 * 60 * 1000, // 1 day
-            //     path: '/',
-            // });
-            // cookies.set('refreshToken', data.accessToken, {
-            //     httpOnly: true,
-            //     secure: process.env.NODE_ENV === 'production',
-            //     sameSite: 'lax',
-            //     maxAge: 24 * 60 * 60 * 1000, // 1 day
-            //     path: '/',
-            // });
+           
             res.json({
                 data: data
             })
@@ -163,18 +150,9 @@ logout = async (req, res, next) => {
 
         await authService.logout(req.currentUserId, token);
 
-        const cookies = new Cookies(req, res);
-
-        const options = {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict',
-            path: '/',
-            expires: new Date(0)
-        };
-
-        cookies.set('accessToken', null, options);
-        cookies.set('refreshToken', null, options);
+        // The tokens are kept in the browser by the website and sent in the Authorization header,
+        // so the server has no cookie to clear. (Clearing a "secure" cookie behind the Render proxy
+        // threw an error and made logout fail on the live site.)
 
         res.status(200).json({
             message: 'Logged out successfully'

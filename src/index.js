@@ -6,6 +6,8 @@ const cors = require('cors');
 const path = require('path')
 
 const app = express()
+// Render and Vercel put a proxy in front of the server. Trust it, so https is recognised.
+app.set("trust proxy", 1)
 // only the website may call the API from a browser.
 // Several addresses can be written in CORS_ORIGINS, separated by commas. If it is empty, FRONTEND_URL is used.
 const allowedOrigins = (process.env.CORS_ORIGINS || environments.frontendUrl)
@@ -13,7 +15,7 @@ const allowedOrigins = (process.env.CORS_ORIGINS || environments.frontendUrl)
     .map((url) => url.trim().replace(/\/$/, ""))
     .filter(Boolean);
 app.use(cors({ origin: allowedOrigins }));
-const connectDB = require("./config/database")
+const connectDB = require("./config/datbase")
 connectDB()
 
 
@@ -50,4 +52,3 @@ app.listen(environments.port, (err) => {
         console.log(`server is running on port ${environments.port}`)
     }
 })
-
